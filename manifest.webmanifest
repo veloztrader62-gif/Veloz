@@ -1,0 +1,17 @@
+{
+  "name": "VELOZ AI Gold Trading Assistant",
+  "short_name": "VELOZ AI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090b0e",
+  "theme_color": "#090b0e",
+  "description": "XAUUSD analysis prototype",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
