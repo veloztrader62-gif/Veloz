@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090a0d">
+<title>VELOZ AI | Trading Intelligence</title>
+
+<style>
+:root {
+  --bg:#090a0d;
+  --panel:#121419;
+  --panel2:#191c22;
+  --gold:#d6ad52;
+  --gold2:#f5d989;
+  --text:#f5f5f5;
+  --muted:#9296a0;
+  --green:#20c98b;
+  --red:#ff5b65;
+  --border:#292c33;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  padding-bottom:90px;
+}
+
+header {
+  padding:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+}
+
+.logo {
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:3px;
+  color:var(--gold2);
+}
+
+.logo span {
+  display:block;
+  font-size:10px;
+  letter-spacing:4px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.status {
+  font-size:11px;
+  color:var(--green);
+  background:#10291f;
+  padding:9px 12px;
+  border-radius:20px;
+}
+
+main {
+  max-width:850px;
+  margin:auto;
+  padding:18px;
+}
+
+h1 {
+  font-size:27px;
+  margin:15px 0 8px;
+}
+
+h2 {
+  font-size:19px;
+  margin-bottom:15px;
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:18px;
+  margin-top:17px;
+}
+
+.hero {
+  background:linear-gradient(135deg,#211a0d,#111318 65%);
+  border:1px solid #70582c;
+  padding:23px;
+  border-radius:20px;
+  margin-top:20px;
+}
+
+.hero h1 {
+  color:var(--gold2);
+  font-size:29px;
+}
+
+.gold {
+  color:var(--gold2);
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.metric {
+  background:var(--panel2);
+  padding:15px;
+  border-radius:13px;
+}
+
+.metric small {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.metric h3 {
+  margin-top:9px;
+  font-size:19px;
+}
+
+.section {
+  display:none;
+}
+
+.section.active {
+  display:block;
+}
+
+button {
+  border:0;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.primary {
+  background:linear-gradient(135deg,#f5d989,#bd8d35);
+  color:#111;
+  padding:14px 18px;
+  border-radius:11px;
+  width:100%;
+  margin-top:14px;
+}
+
+.secondary {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:white;
+  padding:12px;
+  border-radius:10px;
+  margin-top:10px;
+  width:100%;
+}
+
+label {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin:15px 0 7px;
+}
+
+input,select {
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#0c0e12;
+  color:white;
+  outline:none;
+}
+
+.upload {
+  border:2px dashed #77602e;
+  border-radius:15px;
+  padding:30px 15px;
+  text-align:center;
+  background:#17140e;
+  margin-top:15px;
+}
+
+.upload input {
+  border:0;
+  margin-top:15px;
+}
+
+#preview {
+  width:100%;
+  max-height:350px;
+  object-fit:contain;
+  margin-top:15px;
+  display:none;
+  border-radius:10px;
+}
+
+.signal {
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:13px;
+  margin-top:12px;
+  background:var(--panel2);
+}
+
+.buy {
+  color:var(--green);
+}
+
+.sell {
+  color:var(--red);
+}
+
+.signal-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+.signal-data {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+
+.signal-data small {
+  color:var(--muted);
+  font-size:10px;
+}
+
+.signal-data strong {
+  display:block;
+  margin-top:7px;
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+
+.badge {
+  color:var(--gold2);
+  background:#302613;
+  padding:6px 9px;
+  border-radius:20px;
+  font-size:10px;
+}
+
+.notice {
+  background:#241d10;
+  border:1px solid #594522;
+  color:#e8ca85;
+  padding:13px;
+  border-radius:10px;
+  font-size:12px;
+  line-height:1.6;
+  margin-top:15px;
+}
+
+nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:#111318;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-around;
+  padding:12px 3px;
+  z-index:10;
+}
+
+nav button {
+  background:none;
+  color:var(--muted);
+  font-size:10px;
+  padding:7px 3px;
+}
+
+nav button.active {
+  color:var(--gold2);
+}
+
+nav span {
+  display:block;
+  font-size:20px;
+  margin-bottom:5px;
+}
+
+.empty {
+  text-align:center;
+  color:var(--muted);
+  padding:25px 5px;
+  font-size:13px;
+  line-height:1.7;
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+@media(min-width:600px) {
+  .grid {
+    grid-template-columns:repeat(4,1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    VELOZ AI
+    <span>TRADING INTELLIGENCE</span>
+  </div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+
+<!-- DASHBOARD -->
+
+<section id="home" class="section active">
+
+<div class="hero">
+  <span class="badge">AI TRADING PLATFORM</span>
+  <h1>Trade Smarter.<br>Trade With Intelligence.</h1>
+  <p class="subtitle">
+    Your AI-powered trading command centre.
+    Analyse markets, monitor opportunities
+    and manage your MT5 trading.
+  </p>
+  <button class="primary" onclick="showPage('analysis')">
+    START AI ANALYSIS →
+  </button>
+</div>
+
+<div class="card">
+  <h2>Trading Overview</h2>
+
+  <div class="grid">
+    <div class="metric">
+      <small>Account Balance</small>
+      <h3>--</h3>
+    </div>
+
+    <div class="metric">
+      <small>Equity</small>
+      <h3>--</h3>
+    </div>
+
+    <div class="metric">
+      <small>Open Trades</small>
+      <h3>--</h3>
+    </div>
+
+    <div class="metric">
+      <small>Today's Profit</small>
+      <h3>--</h3>
+    </div>
+  </div>
+
+  <p class="subtitle" style="margin-top:12px">
+    Connect MT5 to display your actual account information.
+  </p>
+</div>
+
+<div class="card">
+  <h2>AI Market Intelligence</h2>
+  <div class="metric">
+    <small>Selected Market</small>
+    <h3 class="gold">XAUUSD · GOLD</h3>
+  </div>
+
+  <div class="metric" style="margin-top:10px">
+    <small>Analysis Status</small>
+    <h3>Awaiting Market Data</h3>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Quick Access</h2>
+  <button class="secondary" onclick="showPage('signals')">
+    ⚡ VELOZ Pulse Signals
+  </button>
+  <button class="secondary" onclick="showPage('mt5')">
+    🔗 Connect MT5 Account
+  </button>
+  <button class="secondary" onclick="showPage('bot')">
+    🤖 Automatic Trading
+  </button>
+</div>
+
+</section>
+
+
+<!-- AI ANALYSIS -->
+
+<section id="analysis" class="section">
+
+<h1>AI Chart Analysis</h1>
+<p class="subtitle">
+Upload your trading chart and prepare it for AI analysis.
+</p>
+
+<div class="card">
+
+<h2>Chart Settings</h2>
+
+<label>Trading Instrument</label>
+<select id="symbol">
+<option>XAUUSD</option>
+<option>EURUSD</option>
+<option>GBPUSD</option>
+<option>USDJPY</option>
+</select>
+
+<label>Timeframe</label>
+<select id="timeframe">
+<option>M15</option>
+<option>M30</option>
+<option>H1</option>
+<option>H4</option>
+<option>D1</option>
+</select>
+
+<label>Multi-Timeframe Analysis</label>
+<select id="multi">
+<option value="no">Single timeframe</option>
+<option value="yes">Enable multi-timeframe</option>
+</select>
+
+<div class="upload">
+<h2 class="gold">📊 Upload Your Chart</h2>
+<p class="subtitle">
+Upload an MT5 screenshot for analysis.
+</p>
+
+<input type="file" id="chartFile"
+accept="image/png,image/jpeg,image/webp">
+
+<img id="preview" alt="Chart preview">
+</div>
+
+<button class="primary" onclick="analyzeChart()">
+ANALYSE CHART WITH AI
+</button>
+
+<div id="analysisResult" class="notice">
+AI analysis service is not connected yet.
+Your screenshot will be prepared for the AI backend.
+</div>
+
+</div>
+
+<div class="card">
+<h2>Analysis History</h2>
+<div class="empty">
+Your previous chart analyses will appear here.
+</div>
+</div>
+
+</section>
+
+
+<!-- SIGNALS -->
+
+<section id="signals" class="section">
+
+<h1>VELOZ Pulse Signals</h1>
+<p class="subtitle">
+Trading opportunities generated by the VELOZ analysis engine.
+</p>
+
+<div class="notice">
+Signal engine awaiting live market data.
+No live trading signals are currently being generated.
+</div>
+
+<div class="card">
+<h2>Market Watch</h2>
+
+<div class="signal">
+<div class="signal-top">
+<strong>XAUUSD · GOLD</strong>
+<span class="badge">WATCHLIST</span>
+</div>
+<p class="subtitle">
+Waiting for confirmed market conditions.
+</p>
+</div>
+
+<div class="signal">
+<div class="signal-top">
+<strong>EURUSD</strong>
+<span class="badge">WATCHLIST</span>
+</div>
+<p class="subtitle">
+Waiting for confirmed market conditions.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- MT5 -->
+
+<section id="mt5" class="section">
+
+<h1>MT5 Integration</h1>
+<p class="subtitle">
+Connect your MetaTrader 5 trading account.
+</p>
+
+<div class="card">
+
+<h2>Account Connection</h2>
+
+<label>MT5 Login Number</label>
+<input id="mt5Login" type="text"
+placeholder="Enter MT5 account number">
+
+<label>Trading Server</label>
+<input id="mt5Server" type="text"
+placeholder="Example: Exness-MT5Trial">
+
+<label>Account Type</label>
+<select id="accountType">
+<option>Demo Account</option>
+<option>Real Account</option>
+</select>
+
+<button class="primary" onclick="connectMT5()">
+CONNECT MT5 ACCOUNT
+</button>
+
+<div id="mt5Status" class="notice">
+MT5 backend integration is not configured yet.
+</div>
+
+</div>
+
+<div class="card">
+<h2>Account Information</h2>
+<div class="empty">
+Your actual balance, equity and positions will
+appear after a secure MT5 connection is established.
+</div>
+</div>
+
+</section>
+
+
+<!-- BOT -->
+
+<section id="bot" class="section">
+
+<h1>VELOZ Auto Trading</h1>
+<p class="subtitle">
+Configure your automated trading preferences.
+</p>
+
+<div class="card">
+
+<h2>Trading Configuration</h2>
+
+<label>Trading Instrument</label>
+<select id="botSymbol">
+<option>XAUUSD</option>
+</select>
+
+<label>Risk Per Trade</label>
+<select id="risk">
+<option value="0.5">0.5%</option>
+<option value="1">1%</option>
+<option value="2">2%</option>
+</select>
+
+<label>Maximum Open Trades</label>
+<select id="maxTrades">
+<option>1</option>
+<option>2</option>
+<option>3</option>
+</select>
+
+<label>Trading Mode</label>
+<select id="botMode">
+<option>Demo Only</option>
+<option>Live Trading</option>
+</select>
+
+<div class="notice">
+Automatic trading is currently DISABLED.
+Live execution requires a secure cloud engine
+and MT5 integration.
+</div>
+
+<button class="primary" onclick="botStatus()">
+CHECK BOT STATUS
+</button>
+
+<div id="botMessage" class="subtitle"
+style="margin-top:15px">
+Bot is not connected to an execution engine.
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TRADES -->
+
+<section id="trades" class="section">
+
+<h1>Trading Activity</h1>
+
+<div class="card">
+<h2>Open Positions</h2>
+<div class="empty">
+No MT5 positions connected yet.
+</div>
+</div>
+
+<div class="card">
+<h2>Trading History</h2>
+<div class="empty">
+Your completed trades will appear here
+after MT5 integration.
+</div>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+VELOZ AI · TRADING INTELLIGENCE<br>
+AI-powered trading platform
+</footer>
+
+
+<nav>
+
+<button class="active" onclick="showPage('home',this)">
+<span>⌂</span>Home
+</button>
+
+<button onclick="showPage('analysis',this)">
+<span>◈</span>Analysis
+</button>
+
+<button onclick="showPage('signals',this)">
+<span>⚡</span>Signals
+</button>
+
+<button onclick="showPage('mt5',this)">
+<span>⇄</span>MT5
+</button>
+
+<button onclick="showPage('bot',this)">
+<span>🤖</span>Bot
+</button>
+
+<button onclick="showPage('trades',this)">
+<span>▤</span>Trades
+</button>
+
+</nav>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+function showPage(page,button) {
+
+document.querySelectorAll('.section')
+.forEach(s=>s.classList.remove('active'));
+
+document.getElementById(page)
+.classList.add('active');
+
+document.querySelectorAll('nav button')
+.forEach(b=>b.classList.remove('active'));
+
+if(button) {
+button.classList.add('active');
+} else {
+document.querySelectorAll('nav button')
+.forEach(b=>{
+if(b.getAttribute('onclick').includes(page)) {
+b.classList.add('active');
+}
+});
+}
+
+window.scrollTo(0,0);
+
+}
+
+
+// CHART UPLOAD
+
+const chartFile = document.getElementById('chartFile');
+
+chartFile.addEventListener('change',function(){
+
+const file=this.files[0];
+
+if(!file)return;
+
+if(file.size>20*1024*1024) {
+alert("Image must be smaller than 20MB.");
+this.value="";
+return;
+}
+
+const preview=document.getElementById('preview');
+
+preview.src=URL.createObjectURL(file);
+
+preview.style.display='block';
+
+document.getElementById('analysisResult')
+.innerText="Chart uploaded successfully. AI backend connection is the next development step.";
+
+});
+
+
+// AI ANALYSIS
+
+function analyzeChart(){
+
+const file=chartFile.files[0];
+
+if(!file){
+alert("Please upload a chart screenshot first.");
+return;
+}
+
+document.getElementById('analysisResult')
+.innerText=
+"Your chart is ready. The AI analysis engine must be connected before genuine BUY/SELL analysis can be generated.";
+
+}
+
+
+// MT5 CONNECTION
+
+function connectMT5(){
+
+const login=document.getElementById('mt5Login').value;
+const server=document.getElementById('mt5Server').value;
+
+if(!login || !server){
+alert("Enter your MT5 login and server.");
+return;
+}
+
+document.getElementById('mt5Status')
+.innerText=
+"Details entered. Secure MT5 backend integration is still required. No account has been connected.";
+
+}
+
+
+// BOT STATUS
+
+function botStatus(){
+
+document.getElementById('botMessage')
+.innerText=
+"VELOZ execution engine is not deployed yet. Automatic trading remains disabled.";
+
+}
+
+</script>
+
+</body>
+</html>
